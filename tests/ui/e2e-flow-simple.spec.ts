@@ -4,7 +4,6 @@ import { OrderPage } from '../pages/order-page'
 import { faker } from '@faker-js/faker/locale/en'
 import { PASSWORD, USERNAME } from '../../config/env-data'
 
-
 test('TL-17-1 signIn button disabled when incorrect data inserted', async ({ page }) => {
   const loginPage = new LoginPage(page)
   await loginPage.open()
@@ -37,11 +36,7 @@ test('TL-17-3 login and create an order successfully', async ({ page }) => {
   await loginPage.signIn(USERNAME, PASSWORD)
   await orderCreationPage.phoneField.checkVisible()
 
-  await orderCreationPage.createOrder(
-    'E2E Tester',
-    faker.string.numeric(8),
-    'Playwright order',
-  )
+  await orderCreationPage.createOrder('E2E Tester', faker.string.numeric(8), 'Playwright order')
 
   await orderCreationPage.checkOrderCreated()
 })
